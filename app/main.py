@@ -21,9 +21,10 @@ logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI):
+async def lifespan(app: FastAPI):
     """Ensure plan seed rows exist and manage the background rollup worker."""
-    settings = get_settings()
+    settings_provider = app.dependency_overrides.get(get_settings, get_settings)
+    settings = settings_provider()
     configure_logging(settings.log_level)
 
     with get_session_factory()() as db:

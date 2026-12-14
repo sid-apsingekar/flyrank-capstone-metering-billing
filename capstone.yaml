@@ -1,0 +1,21 @@
+name: flyrank-capstone-metering-billing
+track: backend
+language: python
+framework: fastapi
+database: postgresql-or-sqlite
+
+run: python scripts/run.py
+seed: python scripts/seed.py
+test: pytest -v
+base_url: http://localhost:8000
+
+endpoints:
+  health: GET /health
+  plans: GET /plans
+  create_tenant: POST /tenants
+  get_tenant: GET /tenants/{tenant_id}
+  billable_generate: POST /generate
+  usage_rollup: GET /usage
+  stripe_checkout: POST /billing/checkout
+  stripe_webhook: POST /webhooks/stripe
+  rollup_job: POST /jobs/rollup
